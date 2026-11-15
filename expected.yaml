@@ -18,7 +18,7 @@ detections:
     target: paleon-lab-sme.co.uk
     expect:
       header_missing: Strict-Transport-Security
-    severity: medium
+    severity: low
     claim: observed
 
   - id: finding-003
@@ -26,7 +26,7 @@ detections:
     target: paleon-lab-sme.co.uk
     expect:
       header_missing: Content-Security-Policy
-    severity: medium
+    severity: low
     claim: observed
 
   - id: finding-004
@@ -35,7 +35,7 @@ detections:
     expect:
       spf_qualifier: '~all'
       record: 'v=spf1 include:_spf.google.com ~all'
-    severity: medium
+    severity: low
     claim: observed
 
   - id: finding-005
