@@ -107,21 +107,21 @@ Site 4 contains **10 deliberately planted weaknesses** for scanner validation.
 - **Observable:** Real expired certificate condition during TLS handshake
 - **Claim:** `observed`
 
-### 2. Missing HSTS Header 🔶 MEDIUM
+### 2. Missing HSTS Header 🔵 LOW
 
 - **Detection:** HTTP header analysis
 - **Configuration:** Nginx intentionally omits `Strict-Transport-Security`
 - **Observable:** Header absent from HTTPS responses
 - **Claim:** `observed`
 
-### 3. Missing CSP Header 🔶 MEDIUM
+### 3. Missing CSP Header 🔵 LOW
 
 - **Detection:** HTTP header analysis
 - **Configuration:** Nginx intentionally omits `Content-Security-Policy`
 - **Observable:** Header absent from responses
 - **Claim:** `observed`
 
-### 4. Weak SPF Configuration 🔶 MEDIUM
+### 4. Weak SPF Configuration 🔵 LOW
 
 - **Detection:** DNS TXT query
 - **Configuration:** `v=spf1 include:_spf.google.com ~all`
@@ -132,7 +132,7 @@ Site 4 contains **10 deliberately planted weaknesses** for scanner validation.
 ### 5. DMARC Policy p=none 🔶 MEDIUM
 
 - **Detection:** DNS TXT query
-- **Configuration:** `v=DMARC1; p=none; rua=mailto:dmarc@paleon-lab-sme.co.uk`
+- **Configuration:** `v=DMARC1; p=none`
 - **Issue:** Policy set to none (monitoring only, no enforcement)
 - **Observable:** DNS record query
 - **Claim:** `observed`
@@ -161,12 +161,12 @@ Site 4 contains **10 deliberately planted weaknesses** for scanner validation.
 - **Observable:** File returns 200 OK when requested
 - **Claim:** `observed`
 
-### 9. Outdated Server Version 🔶 MEDIUM
+### 9. Synthetic Server Version Banner 🔶 MEDIUM
 
 - **Detection:** HTTP Server header analysis
 - **Configuration:** Nginx configured with custom Server header showing old version
-- **Observable:** Server header reveals nginx/1.14.0
-- **Claim:** `inferred` (indicates outdated component, not confirmed exploitation)
+- **Observable:** The configured server header advertises `nginx/1.14.0`. The deployed Nginx binary reported `1.28.3`.
+- **Claim:** `observed` (the configured response header)
 
 ### 10. Forgotten Old Subdomain 🔵 LOW
 
@@ -275,7 +275,7 @@ old.paleon-lab-sme.co.uk      IN A    [EC2-ELASTIC-IP]
 paleon-lab-sme.co.uk          IN TXT  "v=spf1 include:_spf.google.com ~all"
 
 # DMARC Record (p=none - intentional)
-_dmarc.paleon-lab-sme.co.uk   IN TXT  "v=DMARC1; p=none; rua=mailto:dmarc@paleon-lab-sme.co.uk"
+_dmarc.paleon-lab-sme.co.uk   IN TXT  "v=DMARC1; p=none"
 
 # DNSSEC: DO NOT ENABLE (intentional)
 ```

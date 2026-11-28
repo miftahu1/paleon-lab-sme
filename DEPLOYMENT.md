@@ -147,7 +147,7 @@ old.paleon-lab-sme.co.uk      IN A    [ELASTIC_IP]
 paleon-lab-sme.co.uk          IN TXT  "v=spf1 include:_spf.google.com ~all"
 
 # DMARC Record (p=none - intentional)
-_dmarc.paleon-lab-sme.co.uk   IN TXT  "v=DMARC1; p=none; rua=mailto:dmarc@paleon-lab-sme.co.uk"
+_dmarc.paleon-lab-sme.co.uk   IN TXT  "v=DMARC1; p=none"
 ```
 
 **Important:** Do NOT enable DNSSEC (intentional omission for testing).

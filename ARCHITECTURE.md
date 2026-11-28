@@ -298,7 +298,7 @@ old.paleon-lab-sme.co.uk      IN A    [EC2-ELASTIC-IP]
 paleon-lab-sme.co.uk          IN TXT  "v=spf1 include:_spf.google.com ~all"
 
 # DMARC (none policy - intentional)
-_dmarc.paleon-lab-sme.co.uk   IN TXT  "v=DMARC1; p=none; rua=mailto:dmarc@paleon-lab-sme.co.uk"
+_dmarc.paleon-lab-sme.co.uk   IN TXT  "v=DMARC1; p=none"
 
 # DNSSEC: DO NOT ENABLE (intentional)
 ```

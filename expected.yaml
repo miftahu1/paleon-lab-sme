@@ -43,7 +43,7 @@ detections:
     target: paleon-lab-sme.co.uk
     expect:
       dmarc_policy: p=none
-      record: 'v=DMARC1; p=none; rua=mailto:dmarc@paleon-lab-sme.co.uk'
+      record: 'v=DMARC1; p=none'
     severity: medium
     claim: observed
 
@@ -83,9 +83,9 @@ detections:
     expect:
       header: Server
       value: nginx/1.14.0
-      classification: outdated_component_indicator
+      classification: synthetic_version_banner
     severity: medium
-    claim: inferred
+    claim: observed
 
   - id: finding-010
     category: subdomain_discovery
@@ -93,9 +93,20 @@ detections:
     expect:
       dns_resolves: true
       https_reachable: true
+      certificate_verification_passes: false
       legacy_content: true
     severity: low
     claim: observed
+
+observations:
+  - id: additional-tcp-587-listener
+    evidence: A Python process listens on TCP 587 and the security group allows public IPv4 ingress.
+    scope: Host socket and security-group configuration. Protocol and external reachability remain unverified.
+
+  - id: historical-lookalike-dns
+    host: paleon-lab-srne.co.uk
+    evidence: Public DNS returned nameservers and an A record of 16.61.20.31.
+    scope: DNS evidence for the historical lookalike fixture. Operator and content remain unverified.
 
 must_not_flag:
   - category: confirmed_rdp_service
@@ -104,7 +115,7 @@ must_not_flag:
 
   - category: confirmed_cve_exploitation
     target: paleon-lab-sme.co.uk
-    reason: nginx/1.14.0 is a disclosed outdated version only; no exploitation occurs.
+    reason: The configured version banner establishes only what the server advertises.
 
   - category: real_credentials
     target: paleon-lab-sme.co.uk
