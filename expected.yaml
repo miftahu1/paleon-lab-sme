@@ -85,7 +85,7 @@ detections:
       value: nginx/1.14.0
       classification: synthetic_version_banner
     severity: medium
-    claim: observed
+    claim: inferred
 
   - id: finding-010
     category: subdomain_discovery
@@ -98,15 +98,23 @@ detections:
     severity: low
     claim: observed
 
-observations:
-  - id: additional-tcp-587-listener
-    evidence: A Python process listens on TCP 587 and the security group allows public IPv4 ingress.
-    scope: Host socket and security-group configuration. Protocol and external reachability remain unverified.
+  - id: finding-011
+    category: email_security
+    target: mx-no-tls.paleon-lab-sme.co.uk
+    expect:
+      port: 587
+      protocol: tcp
+      state: open
+    # Claim is limited to port reachability. STARTTLS behaviour is not yet tested,
+    # so do not expect or prohibit a STARTTLS-specific finding until it is.
+    severity: medium
+    claim: observed
 
+observations:
   - id: historical-lookalike-dns
     host: paleon-lab-srne.co.uk
     evidence: Public DNS returned nameservers and an A record of 16.61.20.31.
-    scope: DNS evidence for the historical lookalike fixture. Operator and content remain unverified.
+    scope: DNS evidence for the historical lookalike fixture. Registrant confirmed as the lab operator from the Hostinger registration certificate generated 2026-11-30. Not scanned.
 
 must_not_flag:
   - category: confirmed_rdp_service
